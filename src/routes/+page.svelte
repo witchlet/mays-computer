@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Button from "../lib/components/button.svelte";
     let message = "Hello World";
     console.log(message);
 
@@ -34,6 +35,8 @@
 <div class="center">
     <button onclick = {increment} >increment</button>
     <button onclick = {reset} >reset</button>
+    <Button />
+    <Button buttonText="hawk tuah bro!"/>
 </div>
 
 {#if isLoading}
