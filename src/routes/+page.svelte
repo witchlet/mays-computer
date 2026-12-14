@@ -1,55 +1,15 @@
 <script lang="ts">
-    import Button from "../lib/components/button.svelte";
-    let message = "Hello World";
-    console.log(message);
-
-    let count: number = $state(0);
-    let total: number = $state(0);
-    let double: number = $derived(count * 2);
-    let isLoading: boolean = $state(true);
-    
-    $effect( () => {
-        console.log(`updated value of count is: ${count}`);
-    });
-
-    // $effect( () => {
-    //     total += count;
-    // })
-
-    function increment() {
-        count++;
-        total += count;
-    }
-    function reset() {
-    count = 0;
-    // total = 0;
-    }
+    import { project, project_selection } from '../lib/components/State.svelte.ts';
+    import Images from '../lib/components/Images.svelte';
 
     setTimeout(() => {
-        isLoading = false;
     }, 2000);
 </script>
 
-<h1>Hello, {message}!</h1>
+<h1>hi i am may this is my computer</h1>
+<button onclick={() => project.select(project_selection.cat_tower)}>Cat Tower PU3000 40 Denier Ripstop Nylon Voted Best Cat Tower in America Ultra-Light Portable No Refunds or Returns</button>
 
-<div class="center">
-    <button onclick = {increment} >increment</button>
-    <button onclick = {reset} >reset</button>
-    <Button />
-    <Button buttonText="hawk tuah bro!"/>
-</div>
-
-{#if isLoading}
-    <p>LOADING!!!@</p>
-{:else}
-    <div>
-        <p> count: {count}</p>
-        <p> double: {double}</p>
-        <p> total: {total}</p>
-        <p> next total: {total + count + 1}</p>     
-    </div>
-{/if}
-
+<Images />
 
 <style>
     h1 {
