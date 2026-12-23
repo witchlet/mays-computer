@@ -17,3 +17,16 @@ export const project = $state({
         this.selection = project;
     }
 })
+
+export class blog_state {
+    post = $state({
+        selection: "",
+        setBlogPost(post: string[]) {
+            this.selection = post.join('\n');
+        }
+    })
+
+    constructor() {
+        this.post;
+    }
+}

@@ -1,36 +1,27 @@
 <script lang="ts">
-    import {project, project_selection} from './State.svelte';
     import BlogPosts from '../assets/BlogPosts.json';
+    import { blog_state } from './State.svelte.ts';
+    let { blog_post }: {blog_post: keyof typeof BlogPosts } = $props();
+    const blog = new blog_state();
 
-    let blog_post = $state("");
-    let text_color = $derived.by(() => {
-        if (project.selection == project_selection.none) {
-            return "#000000";
-        } else {
-            return "#FFFFFF";
-        }
-    });
 
-    function setBlogPost(post: String[]) {
-        blog_post = post.join();
-    }
 </script>
 
 <div class="">
-    <button onclick={() => setBlogPost(BlogPosts.intro)}>what's this? :,&gt;</button>
+    <button onclick={() => blog.post.setBlogPost(BlogPosts[blog_post])}>what's this? :,&gt;</button>
 </div>
 
 <div class="center post">
-    <p class="" style:--text_color={text_color}>{blog_post}</p>
+    <p>{blog.post.selection}</p>
 </div>
 
 <style>
     .center {
         position: absolute;
         top: 0;
-        left: 20%;
+        left: 0;
         height: 100%;
-        width: 60%;
+        width: 100%;
 
         display: flex;
         align-items: center;
@@ -43,7 +34,10 @@
 
     p {
         font-family: 'Courier New', Courier, monospace;
-        color: var(--text_color);
+        color: #FFFFFF;
         mix-blend-mode: exclusion;
+        text-align: justify;
+        text-align-last: justify;
+        white-space: pre-line;
     }
 </style>
