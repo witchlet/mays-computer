@@ -29,11 +29,16 @@
     <p>Photos taken by {photographer}.</p>
 {/if}
 {#each images as image}
-    <img src={image}/>
+    <img src={image} draggable="false"/>
 {/each}
 
 <style>
     img {
         width: 50%;
+        /* mix-blend-mode: exclusion; */
+        filter: invert(100%);
+    }
+    p {
+        color: #FFFFFF;
     }
 </style>

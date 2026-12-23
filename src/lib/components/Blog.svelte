@@ -1,23 +1,28 @@
 <script lang="ts">
     import BlogPosts from '../assets/BlogPosts.json';
     import { blog_state } from './State.svelte.ts';
+    
     let { blog_post }: {blog_post: keyof typeof BlogPosts } = $props();
     const blog = new blog_state();
-
+    blog.post.setBlogPost(BlogPosts[blog_post]);
 
 </script>
 
 <div class="">
-    <button onclick={() => blog.post.setBlogPost(BlogPosts[blog_post])}>what's this? :,&gt;</button>
+    <!-- <label> -->
+        <input type="checkbox" bind:checked={blog.visible} />
+    <!-- </label> -->
 </div>
 
-<div class="center post">
-    <p>{blog.post.selection}</p>
-</div>
+{#if blog.visible}
+    <div class="center post">
+        <p>{blog.post.selection}</p>
+    </div>
+{/if}
 
 <style>
     .center {
-        position: absolute;
+        /* position: absolute; */
         top: 0;
         left: 0;
         height: 100%;
@@ -30,6 +35,7 @@
 
     .post {
         pointer-events: none;
+        user-select: none;
     }
 
     p {

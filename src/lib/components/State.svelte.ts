@@ -26,7 +26,36 @@ export class blog_state {
         }
     })
 
+    visible: boolean = $state(false);
+
     constructor() {
         this.post;
+    }
+}
+
+export class draggable {
+    moving: boolean = $state(false);
+    left: number = $state(0);
+    top: number = $state(0);
+
+    onMouseDown() {
+        this.moving = true;
+    }
+
+    onMouseMove(left: number, top: number) {
+        if (this.moving) {
+            this.left += left;
+            this.top += top;
+        }
+    }
+
+    onMouseUp() {
+        this.moving = false;
+    }
+
+    constructor(left: number, top: number) {
+        this.moving = false;
+        this.left = left;
+        this.top = top;
     }
 }
