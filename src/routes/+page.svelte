@@ -113,5 +113,8 @@
     .draggable {
         position: absolute;
         width: 50%;
+        touch-action: none;
+        user-select: none;
+        cursor: grab;
     }
 </style>
