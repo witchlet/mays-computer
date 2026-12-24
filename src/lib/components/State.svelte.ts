@@ -1,4 +1,5 @@
-const num_selfies = 12;
+export const num_draggables = 8;
+export const num_selfies = 12;
 import BlogPosts from '../assets/BlogPosts.json';
 const num_posts = Object.keys(BlogPosts).length;
 
@@ -33,6 +34,7 @@ export const blogs = $state({
     posts: Array<string>(num_posts),
     visible: Array<boolean>(num_posts),
     i: 0,
+    
     setBlogPost(post: string[]) {
         this.posts[this.i] = post.join('\n');
     }
@@ -64,3 +66,25 @@ export class draggable {
         this.top = top;
     }
 }
+
+// export const draggables = $state({
+//     moving: Array<boolean>(num_draggables),
+//     left: Array<number>(num_draggables),
+//     top: Array<number>(num_draggables),
+//     i: 0,
+//
+//     onMouseDown() {
+//         this.moving[this.i] = true;
+//     },
+//
+//     onMouseMove(left: number, top: number) {
+//         if (this.moving[this.i]) {
+//             this.left[this.i] += left;
+//             this.top[this.i] += top;
+//         }
+//     },
+//
+//     onMouseUp() {
+//         this.moving[this.i] = false;
+//     }
+// })

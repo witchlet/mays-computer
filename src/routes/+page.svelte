@@ -1,7 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { draggable } from '../lib/components/State.svelte.ts';
-    import { project, project_selection, selfie, blogs } from '../lib/components/State.svelte.ts';
+    import { num_draggables, draggable, project, project_selection, selfie, blogs } from '../lib/components/State.svelte.ts';
     import Images from '../lib/components/Images.svelte';
     import Blog from '../lib/components/Blog.svelte';
     import Selfies from '../lib/components/Selfies.svelte';
@@ -9,7 +8,6 @@
     let width = $state(0);
     let height = $state(0);
 
-    const num_draggables = 8;
     let draggables = $state<draggable[]>([]);
     let mounted: boolean = $state(false);
 
