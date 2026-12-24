@@ -7,7 +7,7 @@ export enum project_selection {
     back_of_the_head,
     altar,
     body,
-    neurotic,
+    neurosis,
     cat_tower,
 }
 
