@@ -1,4 +1,6 @@
 const num_selfies = 12;
+import BlogPosts from '../assets/BlogPosts.json';
+const num_posts = Object.keys(BlogPosts).length;
 
 export enum project_selection {
     none,
@@ -27,20 +29,14 @@ export const selfie = $state({
     }
 })
 
-export class blog_state {
-    post = $state({
-        selection: "",
-        setBlogPost(post: string[]) {
-            this.selection = post.join('\n');
-        }
-    })
-
-    visible: boolean = $state(false);
-
-    constructor() {
-        this.post;
+export const blogs = $state({
+    posts: Array<string>(num_posts),
+    visible: Array<boolean>(num_posts),
+    i: 0,
+    setBlogPost(post: string[]) {
+        this.posts[this.i] = post.join('\n');
     }
-}
+})
 
 export class draggable {
     moving: boolean = $state(false);

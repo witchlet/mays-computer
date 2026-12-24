@@ -1,7 +1,7 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { draggable } from '../lib/components/State.svelte.ts';
-    import { project, project_selection, selfie } from '../lib/components/State.svelte.ts';
+    import { project, project_selection, selfie, blogs } from '../lib/components/State.svelte.ts';
     import Images from '../lib/components/Images.svelte';
     import Blog from '../lib/components/Blog.svelte';
     import Selfies from '../lib/components/Selfies.svelte';
@@ -9,7 +9,7 @@
     let width = $state(0);
     let height = $state(0);
 
-    const num_draggables = 6;
+    const num_draggables = 8;
     let draggables = $state<draggable[]>([]);
     let mounted: boolean = $state(false);
 
@@ -53,27 +53,31 @@
         <div {...draggableProps(0)}>
             <button onclick={() => project.select(project_selection.cat_tower)}>Cat Tower PU3000 40 Denier Ripstop Nylon Voted Best Cat Tower in America Ultra-Light Portable No Refunds or Returns</button>
         </div>
-
-        <div {...draggableProps(1)}>
-            <Blog blog_post="intro"/>
-        </div>
-
-
-        <div {...draggableProps(2)}>
-            <Blog blog_post="about_me"/>
-        </div>
-
-        <div {...draggableProps(3)} style:mix-blend-mode="exclusion" style:z-index="-99">
+        <div {...draggableProps(1)} style:mix-blend-mode="exclusion" style:z-index="-99">
             <Images />
         </div>
 
-        <div {...draggableProps(4)} id="selfies">
+        <div {...draggableProps(2)}>
+            <input type="checkbox" bind:checked={blogs.visible[0]} />
+        </div>
+        <div {...draggableProps(3)}>
+            <Blog blog_post="intro"/>
+        </div>
+
+        <div {...draggableProps(4)}>
+            <input type="checkbox" bind:checked={blogs.visible[1]} />
+        </div>
+        <div {...draggableProps(5)}>
+            <Blog blog_post="about_me"/>
+        </div>
+
+        <div {...draggableProps(6)}>
+            <button onclick={() => selfie.next()}>do you desire a perverse form of renewal?</button>
+        </div>
+        <div {...draggableProps(7)} id="selfies">
             <Selfies />
         </div>
 
-        <div {...draggableProps(5)}>
-            <button onclick={() => selfie.next()}>do you desire a perverse form of renewal?</button>
-        </div>
     </div>
 {/if}
 
@@ -103,12 +107,6 @@
     button {
         z-index: 0;
     }
-
-    /* h1 { */
-    /*     display: flex; */
-    /*     justify-content: center; */
-    /*     align-items: center; */
-    /* } */
 
     .draggable {
         position: absolute;

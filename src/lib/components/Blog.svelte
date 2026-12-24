@@ -1,22 +1,25 @@
 <script lang="ts">
+    import { onMount } from 'svelte';
     import BlogPosts from '../assets/BlogPosts.json';
-    import { blog_state } from './State.svelte.ts';
+    import { blogs } from './State.svelte.ts';
     
-    let { blog_post }: {blog_post: keyof typeof BlogPosts } = $props();
-    const blog = new blog_state();
-    blog.post.setBlogPost(BlogPosts[blog_post]);
+    let { blog_post, visible = false }: {blog_post: keyof typeof BlogPosts, visible: boolean } = $props();
+
+    blogs.setBlogPost(BlogPosts[blog_post]);
+    const blogs_i = blogs.i++;
+
+    // $effect(() => {
+    //     console.log(`blogs_i: ${blogs_i}, blogs.i: ${blogs.i}`);
+    //     console.log(`blogs.visible[blogs_i]: ${blogs.visible[blogs_i]}`);
+    // })
 
 </script>
 
-<div class="">
-    <!-- <label> -->
-        <input type="checkbox" bind:checked={blog.visible} />
-    <!-- </label> -->
-</div>
+<!-- <input type="checkbox" bind:checked={blogs.visible[blogs_i]} /> -->
 
-{#if blog.visible}
+{#if blogs.visible[blogs_i]}
     <div class="center post">
-        <p>{blog.post.selection}</p>
+        <p>{blogs.posts[blogs_i]}</p>
     </div>
 {/if}
 
