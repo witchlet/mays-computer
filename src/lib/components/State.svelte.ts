@@ -1,3 +1,5 @@
+const num_selfies = 12;
+
 export enum project_selection {
     none,
     smears,
@@ -15,6 +17,13 @@ export const project = $state({
     selection: project_selection.none,
     select(project: project_selection) {
         this.selection = project;
+    }
+})
+
+export const selfie = $state({
+    i: -1,
+    next() {
+        this.i = (this.i + 1) % num_selfies;
     }
 })
 

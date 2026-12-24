@@ -1,14 +1,15 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { draggable } from '../lib/components/State.svelte.ts';
-    import { project, project_selection } from '../lib/components/State.svelte.ts';
+    import { project, project_selection, selfie } from '../lib/components/State.svelte.ts';
     import Images from '../lib/components/Images.svelte';
     import Blog from '../lib/components/Blog.svelte';
+    import Selfies from '../lib/components/Selfies.svelte';
     
     let width = $state(0);
     let height = $state(0);
 
-    const num_draggables = 5;
+    const num_draggables = 6;
     let draggables = $state<draggable[]>([]);
     let mounted: boolean = $state(false);
 
@@ -65,6 +66,14 @@
         <div {...draggableProps(3)} style:mix-blend-mode="exclusion" style:z-index="-99">
             <Images />
         </div>
+
+        <div {...draggableProps(4)} id="selfies">
+            <Selfies />
+        </div>
+
+        <div {...draggableProps(5)}>
+            <button onclick={() => selfie.next()}>do you desire a perverse form of renewal?</button>
+        </div>
     </div>
 {/if}
 
@@ -95,11 +104,11 @@
         z-index: 0;
     }
 
-    h1 {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+    /* h1 { */
+    /*     display: flex; */
+    /*     justify-content: center; */
+    /*     align-items: center; */
+    /* } */
 
     .draggable {
         position: absolute;
@@ -108,4 +117,11 @@
         user-select: none;
         cursor: grab;
     }
+
+    #selfies {
+        transform: scale(50%);
+        mix-blend-mode: exclusion;
+        z-index: -98;
+    }
+
 </style>
