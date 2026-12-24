@@ -97,6 +97,11 @@
     bind:innerWidth={width}
     bind:innerHeight={height}/>
 <style>
+    :global(html), :global(body) {
+        overflow: hidden !important;
+        overscroll-behavior: none;
+    }
+
     .body {
         background-color: #FFFFFF;
         position: absolute;
@@ -104,7 +109,6 @@
         left: 0;
         height: 100%;
         width: 100%;
-        overflow: hidden;
         z-index: -999;
     }
 
