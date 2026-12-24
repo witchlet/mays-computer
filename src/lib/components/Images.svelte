@@ -39,6 +39,9 @@
         filter: invert(100%);
     }
     p {
+        font-family: 'Courier New', Courier, monospace;
         color: #FFFFFF;
+        text-align: justify;
+        text-align-last: justify;
     }
 </style>

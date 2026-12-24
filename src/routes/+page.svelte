@@ -44,7 +44,9 @@
     <div class="body">
         <div
             class="draggable"
-            onmousedown={() => setElement(draggables[0])}
+            role="button"
+            tabindex="0"
+            onpointerdown={() => setElement(draggables[0])}
             style:left="{draggables[0].left}px"
             style:top="{draggables[0].top}px"
         >
@@ -53,7 +55,9 @@
 
         <div
             class="draggable"
-            onmousedown={() => setElement(draggables[1])}
+            role="button"
+            tabindex="0"
+            onpointerdown={() => setElement(draggables[1])}
             style:left="{draggables[1].left}px"
             style:top="{draggables[1].top}px"
         >
@@ -63,7 +67,9 @@
 
         <div
             class="draggable"
-            onmousedown={() => setElement(draggables[2])}
+            role="button"
+            tabindex="0"
+            onpointerdown={() => setElement(draggables[2])}
             style:left="{draggables[2].left}px"
             style:top="{draggables[2].top}px"
         >
@@ -72,7 +78,9 @@
 
         <div
             class="draggable"
-            onmousedown={() => setElement(draggables[3])}
+            role="button"
+            tabindex="0"
+            onpointerdown={() => setElement(draggables[3])}
             style:left="{draggables[3].left}px"
             style:top="{draggables[3].top}px"
             style:z-index="-99"
@@ -84,8 +92,8 @@
 {/if}
 
 <svelte:window
-    on:mouseup={onMouseUp}
-    on:mousemove={onMouseMove}
+    on:pointerup={onMouseUp}
+    on:pointermove={onMouseMove}
     bind:innerWidth={width}
     bind:innerHeight={height}/>
 <style>
