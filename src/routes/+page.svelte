@@ -24,7 +24,7 @@
     }
 
     onMount(() => {
-        draggables = Array.from({length: num_draggables}, () => new draggable(Math.random() * width, Math.random() * height));
+        draggables = Array.from({length: num_draggables}, () => new draggable(Math.random() * width / 1.5, Math.random() * height / 1.5));
         mounted = true;
     })
 
