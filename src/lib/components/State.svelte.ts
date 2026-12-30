@@ -1,4 +1,4 @@
-export const num_draggables = 8;
+export const num_draggables = 10;
 export const num_selfies = 12;
 import BlogPosts from '../assets/BlogPosts.json';
 const num_posts = Object.keys(BlogPosts).length;

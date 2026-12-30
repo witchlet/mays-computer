@@ -76,6 +76,12 @@
             <Selfies />
         </div>
 
+        <div {...draggableProps(8)}>
+            <input type="checkbox" bind:checked={blogs.visible[2]} />
+        </div>
+        <div {...draggableProps(9)}>
+            <Blog blog_post="bowling_alley"/>
+        </div>
     </div>
 {/if}
 

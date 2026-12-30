@@ -20,7 +20,7 @@
     let current_img = $derived(images[selfie.i]);
 
     // const captions: string[] = [photo_captions[0], photo_captions[1]];
-    const current_caption = $derived(photo_captions[(selfie.i + 1)% photo_captions.length].join('\n'));
+    const current_caption = $derived(photo_captions[(selfie.i) % (photo_captions.length - 1) + 1].join('\n'));
 
 </script>
 
